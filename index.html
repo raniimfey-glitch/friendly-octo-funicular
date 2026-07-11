@@ -25,25 +25,20 @@
 <meta property="og:locale"      content="ar_DZ">
 <meta property="og:site_name"   content="رنيم فاي — التعلم الممتع">
 <meta property="og:title"       content="رنيم فاي | التعلم الممتع">
-<meta property="og:description" content="تطبيقات تعليمية تفاعلية مجانية باللغة العربية للأطفال، وفق المنهج الجزائري.">
-<meta property="og:url"         content=""><!-- يُملأ بالـ JS -->
-<meta property="og:image"       content=""><!-- يُملأ بالـ JS -->
+<meta property="og:description" content="تطبيقات تعليمية تفاعلية باللغة العربية للأطفال، وفق المنهج الجزائري.">
+<meta property="og:url"         content="https://solid-waffle-six.vercel.app/">
+<meta property="og:image"       content="https://solid-waffle-six.vercel.app/og-image.png">
 <meta property="og:image:width"  content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt"   content="رنيم فاي — منصة التعلم الممتع">
 
 <!-- ===== Twitter Card ===== -->
 <meta name="twitter:card"        content="summary_large_image">
 <meta name="twitter:title"       content="رنيم فاي | التعلم الممتع">
-<meta name="twitter:description" content="تطبيقات تعليمية تفاعلية مجانية باللغة العربية للأطفال، وفق المنهج الجزائري.">
-<meta name="twitter:image"       content=""><!-- يُملأ بالـ JS -->
+<meta name="twitter:description" content="تطبيقات تعليمية تفاعلية باللغة العربية للأطفال، وفق المنهج الجزائري.">
+<meta name="twitter:image"       content="https://solid-waffle-six.vercel.app/og-image.png">
 
-<script>
-// ===== ضبط og:url بالرابط الفعلي =====
-(function(){
-  var url=window.location.href;
-  document.querySelector('meta[property="og:url"]').setAttribute('content',url);
-})();
-</script>
+
 
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -177,12 +172,39 @@ header{
 #searchBar:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(26,171,138,0.15)}
 .filters{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
 .filter-btn{
-  padding:5px 13px;border:1.5px solid var(--border);border-radius:50px;
-  background:var(--surface);font-family:inherit;font-size:0.8rem;font-weight:500;
-  color:var(--ink-soft);cursor:pointer;transition:all 0.2s;
+  padding:5px 14px;
+  border:1px solid rgba(26,171,138,0.22);
+  border-radius:50px;
+  background:rgba(255,255,255,0.55);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  font-family:inherit;font-size:0.8rem;font-weight:500;
+  color:var(--ink-soft);cursor:pointer;
+  transition:all 0.25s;
+  box-shadow:0 1px 6px rgba(26,171,138,0.07), inset 0 1px 0 rgba(255,255,255,0.7);
 }
-.filter-btn:hover{border-color:var(--teal);color:var(--teal);transform:translateY(-1px)}
-.filter-btn.active{background:var(--brand-grad);border-color:var(--teal-dark);color:white;box-shadow:0 2px 10px rgba(26,171,138,0.35)}
+.filter-btn:hover{
+  background:rgba(255,255,255,0.8);
+  border-color:rgba(26,171,138,0.5);
+  color:var(--teal);
+  transform:translateY(-2px);
+  box-shadow:0 4px 16px rgba(26,171,138,0.14), inset 0 1px 0 rgba(255,255,255,0.9);
+}
+.filter-btn.active{
+  background:var(--brand-grad);
+  border-color:transparent;
+  color:white;
+  box-shadow:0 3px 14px rgba(26,171,138,0.4), inset 0 1px 0 rgba(255,255,255,0.2);
+}
+[data-theme="dark"] .filter-btn{
+  background:rgba(28,31,46,0.55);
+  border-color:rgba(26,171,138,0.18);
+  box-shadow:0 1px 6px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.04);
+}
+[data-theme="dark"] .filter-btn:hover{
+  background:rgba(26,171,138,0.12);
+  border-color:rgba(26,171,138,0.4);
+}
 
 /* ===== HERO ===== */
 .hero{padding:40px 24px 28px;max-width:760px;margin:0 auto;text-align:center}
@@ -199,30 +221,85 @@ header{
 .hero p{font-size:0.95rem;font-weight:300;color:var(--ink-soft);line-height:1.8;max-width:540px;margin:0 auto;animation:fadeUp 0.5s 0.16s ease both}
 
 /* ===== GRID ===== */
-.grid-wrap{padding:20px 20px 60px;max-width:960px;margin:0 auto}
+.grid-wrap{
+  padding:20px 20px 60px;max-width:960px;margin:0 auto;
+  position:relative;
+}
+/* طبقة تدرج خفية خلف البطاقات تعزز تأثير الزجاج */
+.grid-wrap::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(ellipse at 20% 30%, rgba(26,171,138,0.07) 0%, transparent 55%),
+    radial-gradient(ellipse at 80% 70%, rgba(26,171,138,0.05) 0%, transparent 55%);
+  pointer-events:none;
+  z-index:0;
+}
+[data-theme="dark"] .grid-wrap::before{
+  background:
+    radial-gradient(ellipse at 20% 30%, rgba(26,171,138,0.06) 0%, transparent 55%),
+    radial-gradient(ellipse at 80% 70%, rgba(13,128,96,0.05) 0%, transparent 55%);
+}
 .section-label{
   font-size:0.75rem;font-weight:500;color:var(--ink-soft);
   letter-spacing:0.06em;text-transform:uppercase;
   margin-bottom:16px;padding-bottom:9px;border-bottom:1px solid var(--border);
   display:flex;align-items:center;justify-content:space-between;
+  position:relative;z-index:1;
 }
 .apps-count{font-size:0.73rem;color:#fff;background:var(--brand-grad);padding:3px 12px;border-radius:20px;letter-spacing:0;text-transform:none;box-shadow:0 1px 6px rgba(13,128,96,0.2)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:16px;position:relative;z-index:1}
 
 /* ===== CARD ===== */
 .card{
-  background:var(--surface);border:1.5px solid var(--border);
+  background:rgba(255,255,255,0.65);
+  border:1px solid rgba(255,255,255,0.75);
   border-radius:var(--radius);padding:18px;
   display:flex;flex-direction:column;gap:9px;
   position:relative;cursor:pointer;
   opacity:0;animation:fadeUp 0.42s ease both;
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  box-shadow:
+    0 2px 12px rgba(26,171,138,0.07),
+    0 1px 3px rgba(0,0,0,0.04),
+    inset 0 1px 0 rgba(255,255,255,0.9);
   transition:box-shadow 0.28s,transform 0.28s,border-color 0.28s,background 0.28s,opacity 0.3s;
   will-change:transform,box-shadow;
 }
-.card:hover{transform:translateY(-4px) scale(1.014);box-shadow:var(--shadow-hover);border-color:transparent}
-.card:active{transform:scale(0.985);box-shadow:var(--shadow)}
-.card.done{border-color:#b8e0cf;background:var(--teal-pale)}
+.card:hover{
+  transform:translateY(-5px) scale(1.016);
+  background:rgba(255,255,255,0.85);
+  border-color:rgba(26,171,138,0.25);
+  box-shadow:
+    0 8px 32px rgba(26,171,138,0.18),
+    0 2px 8px rgba(0,0,0,0.06),
+    inset 0 1px 0 rgba(255,255,255,1);
+}
+.card:active{transform:scale(0.985)}
+.card.done{
+  background:rgba(228,247,240,0.7);
+  border-color:rgba(26,171,138,0.3);
+}
 .card.done .card-title{text-decoration:line-through;color:var(--ink-soft)}
+
+[data-theme="dark"] .card{
+  background:rgba(28,31,46,0.55);
+  border-color:rgba(255,255,255,0.06);
+  box-shadow:
+    0 2px 12px rgba(0,0,0,0.25),
+    inset 0 1px 0 rgba(255,255,255,0.04);
+}
+[data-theme="dark"] .card:hover{
+  background:rgba(28,31,46,0.78);
+  border-color:rgba(26,171,138,0.22);
+  box-shadow:0 8px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.06);
+}
+[data-theme="dark"] .card.done{
+  background:rgba(13,46,34,0.55);
+  border-color:rgba(26,171,138,0.25);
+}
 
 /* per-category hover gradients */
 .card[data-cat="لغة عربية"]:hover   {background:var(--grad-arabic)}
@@ -259,7 +336,7 @@ header{
 .card-badge{font-size:0.68rem;font-weight:500;padding:2px 7px;border-radius:20px;display:inline-block;width:fit-content}
 .card-title{font-size:0.94rem;font-weight:700;color:var(--ink);line-height:1.3}
 .card-desc{font-size:0.81rem;font-weight:300;color:var(--ink-soft);line-height:1.7;flex-grow:1}
-.card-footer{display:flex;align-items:center;justify-content:space-between;padding-top:9px;border-top:1px solid rgba(221,232,228,0.5)}
+.card-footer{display:flex;align-items:center;justify-content:space-between;padding-top:9px;border-top:1px solid rgba(221,232,228,0.5);flex-wrap:wrap;gap:6px}
 [data-theme="dark"] .card-footer{border-top-color:rgba(44,48,80,0.7)}
 .card-age{font-size:0.71rem;color:var(--ink-soft)}
 .done-badge{display:none;font-size:0.7rem;background:#d4f5e5;color:var(--teal-dark);padding:2px 7px;border-radius:20px}
@@ -377,6 +454,74 @@ footer{
 .btn-del-row{background:#fff0f0;color:#e53e3e}
 [data-theme="dark"] .btn-del-row{background:#3a1010}
 
+/* ===== PAID / FREE FILTER BUTTONS ===== */
+.filter-paid-btn{border-color:rgba(224,123,42,0.35)!important;color:var(--gold)!important;background:rgba(254,240,228,0.7)!important}
+.filter-paid-btn:hover,.filter-paid-btn.active{background:linear-gradient(120deg,#e07b2a,#c96010)!important;border-color:transparent!important;color:white!important;box-shadow:0 3px 14px rgba(224,123,42,0.4)!important}
+[data-theme="dark"] .filter-paid-btn{background:rgba(58,32,8,0.6)!important;border-color:rgba(224,123,42,0.3)!important}
+.filter-free-btn{border-color:rgba(26,171,138,0.3)!important;color:var(--teal)!important;background:rgba(228,247,240,0.7)!important}
+.filter-free-btn:hover,.filter-free-btn.active{background:var(--brand-grad)!important;border-color:transparent!important;color:white!important}
+
+/* ===== STATUS BUTTONS (free / paid / unlocked / soon) ===== */
+.card-footer-btns{display:flex;align-items:center;gap:6px;flex-shrink:0}
+
+.btn-status{
+  display:inline-flex;align-items:center;gap:3px;
+  padding:5px 11px;border:none;border-radius:20px;
+  font-family:inherit;font-size:0.75rem;font-weight:700;
+  cursor:pointer;transition:all 0.2s;white-space:nowrap;
+  letter-spacing:0.01em;
+}
+
+/* مجاني — أخضر */
+.btn-free-status{
+  background:var(--teal-pale);color:var(--teal-dark);
+  border:1px solid rgba(26,171,138,0.25);
+  cursor:default;
+}
+[data-theme="dark"] .btn-free-status{background:rgba(13,46,34,0.7);color:#4dd4a8;border-color:rgba(26,171,138,0.2)}
+
+/* مدفوع — ذهبي */
+.btn-paid-status{
+  background:linear-gradient(120deg,#e07b2a,#c96010);
+  color:white;
+  box-shadow:0 2px 8px rgba(224,123,42,0.3);
+}
+.btn-paid-status:hover{filter:brightness(1.1);transform:scale(1.04);box-shadow:0 3px 12px rgba(224,123,42,0.45)}
+
+/* مفتوح (مدفوع وتم إدخال السر) — أخضر داكن */
+.btn-unlocked-status{
+  background:linear-gradient(120deg,var(--teal),var(--teal-dark));
+  color:white;
+  box-shadow:0 2px 8px rgba(26,171,138,0.28);
+}
+.btn-unlocked-status:hover{filter:brightness(1.08);transform:scale(1.04)}
+
+/* قريباً — رمادي */
+.btn-soon{
+  background:var(--paper);color:var(--ink-soft);
+  border:1px solid var(--border);
+  cursor:default;opacity:0.7;
+}
+
+/* بطاقة مدفوعة — إطار ذهبي خفيف */
+.card.paid-card{border-color:rgba(224,123,42,0.22)!important}
+.card.paid-card::after{content:'💎';position:absolute;top:10px;right:10px;font-size:13px;pointer-events:none;opacity:0.7}
+.btn-open.paid-btn{background:linear-gradient(120deg,#e07b2a,#c96010)!important;box-shadow:0 2px 8px rgba(224,123,42,0.28)!important}
+.btn-open.paid-btn:hover{filter:brightness(1.1)!important}
+#unlockOverlay{display:none;position:fixed;inset:0;background:rgba(10,14,28,0.7);z-index:600;padding:20px 16px;overflow-y:auto;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.unlock-modal{background:var(--surface);max-width:400px;margin:80px auto;border-radius:20px;overflow:hidden;box-shadow:0 16px 60px rgba(0,0,0,0.3);animation:scaleIn 0.26s ease both;border:1px solid rgba(224,123,42,0.2)}
+.unlock-header{background:linear-gradient(120deg,#e07b2a,#c96010);padding:20px 22px;text-align:center}
+.unlock-header .lock-big{font-size:2rem;margin-bottom:5px}
+.unlock-header h3{color:white;font-size:1rem;font-weight:700;margin:0}
+.unlock-header p{color:rgba(255,255,255,0.85);font-size:0.8rem;margin-top:4px}
+.unlock-body{padding:22px 20px}
+.unlock-app-name{font-size:0.9rem;font-weight:700;color:var(--ink);text-align:center;margin-bottom:16px;padding:10px 14px;background:var(--paper);border-radius:10px;border-right:3px solid var(--gold)}
+.btn-unlock{width:100%;padding:10px;background:linear-gradient(120deg,#e07b2a,#c96010);color:white;border:none;border-radius:9px;font-family:inherit;font-size:0.92rem;font-weight:700;cursor:pointer;transition:filter 0.2s;box-shadow:0 3px 12px rgba(224,123,42,0.3)}
+.btn-unlock:hover{filter:brightness(1.08)}
+.unlock-err{color:#e53e3e;font-size:0.8rem;text-align:center;margin-top:7px;display:none}
+.btn-unlock-cancel{width:100%;margin-top:8px;padding:9px;background:none;border:1.5px solid var(--border);border-radius:9px;font-family:inherit;font-size:0.86rem;color:var(--ink-soft);cursor:pointer;transition:border-color 0.2s}
+.btn-unlock-cancel:hover{border-color:var(--ink-soft)}
+
 .form-grid{display:flex;flex-direction:column;gap:8px}
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .form-inp{padding:8px 11px;border:1.5px solid var(--border);border-radius:8px;font-family:inherit;font-size:0.84rem;color:var(--ink);background:var(--surface);outline:none;transition:border-color 0.2s;width:100%}
@@ -439,7 +584,7 @@ textarea.form-inp{resize:none}
 <section class="hero">
   <span class="hero-eyebrow">مكتبة التطبيقات التعليمية</span>
   <h1>تعلّم اليوم بطريقة <span>ممتعة</span></h1>
-  <p>مشروع تعليمي رقمي مستقل، يُقدّم تطبيقات تفاعلية مجانية باللغة العربية للمتعلمين من رياض الأطفال حتى الطور الابتدائي، وفق المنهج الجزائري.</p>
+  <p>مشروع تعليمي رقمي مستقل، يُقدّم تطبيقات تفاعلية باللغة العربية للمتعلمين من رياض الأطفال حتى الطور الابتدائي، وفق المنهج الجزائري.</p>
 </section>
 
 <!-- فلاتر -->
@@ -502,6 +647,27 @@ textarea.form-inp{resize:none}
   </div>
 </div>
 
+<!-- ===== نافذة فك قفل التطبيق المدفوع ===== -->
+<div id="unlockOverlay">
+  <div class="unlock-modal">
+    <div class="unlock-header">
+      <div class="lock-big">💎🔐</div>
+      <h3>تطبيق مدفوع</h3>
+      <p>أدخلي كلمة السر للوصول إلى هذا التطبيق</p>
+    </div>
+    <div class="unlock-body">
+      <div class="unlock-app-name" id="unlockAppName"></div>
+      <input type="password" id="unlockPass" class="inp"
+        placeholder="كلمة سر التطبيق"
+        onkeydown="if(event.key==='Enter')tryUnlock()"
+        style="margin-bottom:10px">
+      <button class="btn-unlock" onclick="tryUnlock()">🔓 فتح التطبيق</button>
+      <p id="unlockErr" class="unlock-err">❌ كلمة السر غير صحيحة</p>
+      <button class="btn-unlock-cancel" onclick="closeUnlock()">إلغاء</button>
+    </div>
+  </div>
+</div>
+
 <!-- لوحة التحكم -->
 <div id="adminOverlay">
   <div class="admin-modal">
@@ -560,6 +726,22 @@ textarea.form-inp{resize:none}
             <div id="customCatHint" style="font-size:0.74rem;color:var(--teal);margin-top:4px;display:none"></div>
           </div>
           <input id="fIcon" class="form-inp" placeholder="أيقونة (إيموجي مثل 📖)">
+          <!-- حقل المدفوع -->
+          <div style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--paper);border-radius:9px;border:1.5px solid var(--border)">
+            <input type="checkbox" id="fPaid" onchange="togglePaidFields(this)"
+              style="width:18px;height:18px;accent-color:var(--gold);cursor:pointer;flex-shrink:0">
+            <label for="fPaid" style="font-size:0.86rem;font-weight:600;color:var(--ink);cursor:pointer;flex:1">
+              💎 تطبيق مدفوع (يتطلب كلمة سر)
+            </label>
+          </div>
+          <div id="paidPassWrap" style="display:none">
+            <input id="fPaidPass" class="form-inp" type="text"
+              placeholder="كلمة السر الخاصة بهذا التطبيق *"
+              style="letter-spacing:0.06em">
+            <div style="font-size:0.73rem;color:var(--ink-soft);margin-top:4px;padding-right:4px">
+              ⚠️ كلمة سر مستقلة لكل تطبيق — تُعطى للمشترك فقط
+            </div>
+          </div>
           <div class="form-actions">
             <button class="btn-save" onclick="saveApp()">💾 حفظ</button>
             <button class="btn-cancel" onclick="resetForm()">إلغاء</button>
@@ -619,6 +801,12 @@ var FAV_KEY='ranimfay_favs';
 var DONE_KEY='ranimfay_done';
 var DARK_KEY='ranimfay_dark';
 var CATS_KEY='ranimfay_custom_cats';
+var UNLOCKED_KEY='ranimfay_unlocked'; // مفاتيح التطبيقات التي فُكَّ قفلها
+
+// وضع الفلتر الحالي: 'all' | 'paid' | 'free'
+var currentPaidFilter='all';
+// التطبيق المنتظر الفتح بعد كلمة السر
+var pendingUnlockIndex=-1;
 
 // ===================================================
 //  CATEGORY STYLES
@@ -813,6 +1001,8 @@ function loadFavs(){try{var s=localStorage.getItem(FAV_KEY);return s?JSON.parse(
 function saveFavs(o){localStorage.setItem(FAV_KEY,JSON.stringify(o))}
 function loadDone(){try{var s=localStorage.getItem(DONE_KEY);return s?JSON.parse(s):{}}catch(e){return{}}}
 function saveDone(o){localStorage.setItem(DONE_KEY,JSON.stringify(o))}
+function loadUnlocked(){try{var s=localStorage.getItem(UNLOCKED_KEY);return s?JSON.parse(s):{}}catch(e){return{}}}
+function saveUnlocked(o){localStorage.setItem(UNLOCKED_KEY,JSON.stringify(o))}
 
 function esc(s){if(!s)return'';return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 
@@ -835,7 +1025,7 @@ function toggleDark(){applyDark(document.documentElement.getAttribute('data-them
 var currentCat='all',currentSearch='';
 
 function renderGrid(){
-  var apps=loadApps(),favs=loadFavs(),done=loadDone();
+  var apps=loadApps(),favs=loadFavs(),done=loadDone(),unlocked=loadUnlocked();
   var grid=document.getElementById('appGrid');
   grid.innerHTML='';
   var visible=0,delay=0;
@@ -844,17 +1034,45 @@ function renderGrid(){
     var matchCat=currentCat==='all'||app.cat===currentCat;
     var hay=(app.name+' '+app.desc+' '+app.cat).toLowerCase();
     var matchSearch=!currentSearch||hay.includes(currentSearch);
+    var isPaid=!!(app.paid===true && app.paidPass && app.paidPass.trim()!=='');
+    // فلتر مدفوع/مجاني
+    if(currentPaidFilter==='paid' && !isPaid)return;
+    if(currentPaidFilter==='free' && isPaid)return;
     if(!matchCat||!matchSearch)return;
 
     var c=catColors[app.cat]||{bg:'#f0f0f0',color:'#444'};
     var isFav=!!favs[i],isDone=!!done[i];
+    var isUnlocked=!!unlocked[i];
     var isPlaceholder=!app.url||app.url==='رابط_هنا'||app.url==='#';
 
     var card=document.createElement('div');
-    card.className='card'+(isDone?' done':'');
+    card.className='card'+(isDone?' done':'')+(isPaid?' paid-card':'');
     card.setAttribute('data-index',i);
     card.setAttribute('data-cat',app.cat||'');
     card.style.animationDelay=(delay*65)+'ms';
+
+    // ── زر الحالة (مجاني / مدفوع) + زر المعاينة ──
+    var statusBtn='';
+    var previewBtn='';
+
+    if(isPlaceholder){
+      statusBtn='<button class="btn-status btn-soon">⏳ قريباً</button>';
+    } else {
+      // زر الحالة
+      if(isPaid && !isUnlocked){
+        statusBtn='<button class="btn-status btn-paid-status" onclick="event.stopPropagation();openUnlock('+i+')">💎 مدفوع</button>';
+      } else if(isPaid && isUnlocked){
+        statusBtn='<button class="btn-status btn-unlocked-status" onclick="event.stopPropagation();openPreview('+i+')">🔓 مفتوح</button>';
+      } else {
+        statusBtn='<button class="btn-status btn-free-status">🆓 مجاني</button>';
+      }
+      // زر المعاينة
+      if(isPaid && !isUnlocked){
+        previewBtn='<button class="btn-open paid-btn" onclick="event.stopPropagation();openUnlock('+i+')">فتح ←</button>';
+      } else {
+        previewBtn='<button class="btn-open" onclick="event.stopPropagation();openPreview('+i+')">معاينة ←</button>';
+      }
+    }
 
     card.innerHTML=
       '<div class="card-actions-top">'+
@@ -874,12 +1092,19 @@ function renderGrid(){
           '<span class="card-age">'+esc(app.age||'')+'</span>'+
           '<span class="done-badge">✓ منجز</span>'+
         '</div>'+
-        (isPlaceholder
-          ? '<button class="btn-open disabled" onclick="event.stopPropagation()">قريباً</button>'
-          : '<button class="btn-open" onclick="event.stopPropagation();openPreview('+i+')">معاينة ←</button>')+
+        '<div class="card-footer-btns">'+
+          statusBtn+
+          previewBtn+
+        '</div>'+
       '</div>';
 
-    if(!isPlaceholder){card.addEventListener('click',function(){openPreview(i)})}
+    // نقر البطاقة
+    if(!isPlaceholder){
+      card.addEventListener('click',function(){
+        if(isPaid && !isUnlocked){openUnlock(i)}
+        else{openPreview(i)}
+      });
+    }
     card.addEventListener('mouseenter',function(){dimOthers(i)});
     card.addEventListener('mouseleave',clearDim);
     card.addEventListener('touchstart',function(){dimOthers(i)},{passive:true});
@@ -917,12 +1142,74 @@ function clearDim(){
 //  FILTER
 // ===================================================
 function filterCategory(cat,btn){
-  currentCat=cat;
+  currentCat=cat; currentPaidFilter='all';
+  document.querySelectorAll('.filter-btn').forEach(function(b){b.classList.remove('active')});
+  btn.classList.add('active');renderGrid();
+}
+function filterPaid(btn){
+  currentCat='all'; currentPaidFilter='paid';
+  document.querySelectorAll('.filter-btn').forEach(function(b){b.classList.remove('active')});
+  btn.classList.add('active');renderGrid();
+}
+function filterFree(btn){
+  currentCat='all'; currentPaidFilter='free';
   document.querySelectorAll('.filter-btn').forEach(function(b){b.classList.remove('active')});
   btn.classList.add('active');renderGrid();
 }
 function filterApps(){
   currentSearch=document.getElementById('searchBar').value.trim().toLowerCase();renderGrid();
+}
+
+// ===================================================
+//  UNLOCK PAID APP
+// ===================================================
+function openUnlock(i){
+  var app=loadApps()[i];
+  pendingUnlockIndex=i;
+  document.getElementById('unlockAppName').textContent='📱 '+app.name;
+  document.getElementById('unlockPass').value='';
+  document.getElementById('unlockErr').style.display='none';
+  document.getElementById('unlockOverlay').style.display='block';
+  document.body.style.overflow='hidden';
+  setTimeout(function(){document.getElementById('unlockPass').focus()},300);
+}
+function tryUnlock(){
+  var apps=loadApps();
+  var app=apps[pendingUnlockIndex];
+  var entered=document.getElementById('unlockPass').value;
+  if(!app||!app.paidPass){closeUnlock();return}
+  if(entered===app.paidPass){
+    // حفظ الفتح في localStorage
+    var unlocked=loadUnlocked();
+    unlocked[pendingUnlockIndex]=true;
+    saveUnlocked(unlocked);
+    closeUnlock();
+    // فتح التطبيق مباشرة
+    openPreview(pendingUnlockIndex);
+    renderGrid();
+  } else {
+    var err=document.getElementById('unlockErr');
+    err.style.display='block';
+    document.getElementById('unlockPass').classList.add('inp-err');
+    setTimeout(function(){
+      err.style.display='none';
+      document.getElementById('unlockPass').classList.remove('inp-err');
+    },2500);
+  }
+}
+function closeUnlock(){
+  document.getElementById('unlockOverlay').style.display='none';
+  document.body.style.overflow='';
+  pendingUnlockIndex=-1;
+}
+document.getElementById('unlockOverlay').addEventListener('click',function(e){
+  if(e.target===this)closeUnlock();
+});
+
+// toggle paid fields in form
+function togglePaidFields(cb){
+  document.getElementById('paidPassWrap').style.display=cb.checked?'block':'none';
+  if(!cb.checked)document.getElementById('fPaidPass').value='';
 }
 
 // ===================================================
@@ -1105,6 +1392,16 @@ function editApp(i){
   setCatValue(app.cat);
   document.getElementById('fAge').value=app.age||'';
   document.getElementById('fIcon').value=app.icon||'';
+
+  // ── حقل مدفوع ──
+  var isPaid=!!(app.paid && app.paidPass);
+  var cbPaid=document.getElementById('fPaid');
+  var ppWrap=document.getElementById('paidPassWrap');
+  var ppInp=document.getElementById('fPaidPass');
+  if(cbPaid){cbPaid.checked=isPaid}
+  if(ppWrap){ppWrap.style.display=isPaid?'block':'none'}
+  if(ppInp){ppInp.value=app.paidPass||''}
+
   document.getElementById('formTitle').textContent='✏️ تعديل التطبيق';
   switchTab('form',document.querySelectorAll('.tab-btn')[1]);
 }
@@ -1116,33 +1413,55 @@ function saveApp(){
   var name=document.getElementById('fName').value.trim();
   var desc=document.getElementById('fDesc').value.trim();
   var url=document.getElementById('fUrl').value.trim();
-  var cat=resolveCat(); // ← يدعم التصنيف المخصص
+  var cat=resolveCat();
   var age=document.getElementById('fAge').value.trim();
   var icon=document.getElementById('fIcon').value.trim();
   var msg=document.getElementById('formMsg');
+
+  // ── قراءة حقل مدفوع ──
+  var cbPaid=document.getElementById('fPaid');
+  var ppInp=document.getElementById('fPaidPass');
+  var isPaid=!!(cbPaid && cbPaid.checked);
+  var paidPass=(ppInp ? ppInp.value.trim() : '');
+
+  // التحقق من الإلزامية
   if(!name||!desc||!cat||cat==='__new__'){
     msg.style.display='block';msg.style.color='#e53e3e';
     msg.textContent='⚠️ الاسم والوصف والتصنيف إلزامية';return;
   }
-  // تسجيل التصنيف الجديد إن وُجد
+  if(isPaid && !paidPass){
+    msg.style.display='block';msg.style.color='#e53e3e';
+    msg.textContent='⚠️ أدخلي كلمة السر للتطبيق المدفوع';return;
+  }
+
   registerCustomCat(cat);
   var apps=loadApps(),idx=parseInt(document.getElementById('editIndex').value);
-  var obj={name:name,desc:desc,url:url||'#',cat:cat,age:age,icon:icon||'📱'};
+
+  var obj={
+    name:name, desc:desc, url:url||'#',
+    cat:cat, age:age, icon:icon||'📱',
+    paid:isPaid,
+    paidPass:isPaid ? paidPass : ''
+  };
+
   if(idx>=0){apps[idx]=obj}else{apps.push(obj)}
   saveApps(apps);
-  rebuildFilterBar(); // ← يضيف التصنيف الجديد للفلاتر فوراً
+  rebuildFilterBar();
   renderAdminList();
   renderGrid();
   resetForm();
   msg.style.display='block';msg.style.color='var(--teal)';
-  msg.textContent='✅ تم الحفظ — التصنيف "'+cat+'" ظهر في القائمة';
+  msg.textContent='✅ تم الحفظ'+(isPaid?' — 💎 مدفوع':'— 🆓 مجاني');
   setTimeout(function(){msg.style.display='none'},2800);
 }
 function resetForm(){
-  ['editIndex','fName','fDesc','fUrl','fAge','fIcon'].forEach(function(id){
-    var el=document.getElementById(id);if(el)el.value=id==='editIndex'?'-1':'';
+  ['editIndex','fName','fDesc','fUrl','fAge','fIcon','fPaidPass'].forEach(function(id){
+    var el=document.getElementById(id);
+    if(el)el.value=id==='editIndex'?'-1':'';
   });
   var fc=document.getElementById('fCat');if(fc)fc.value='';
+  var cb=document.getElementById('fPaid');if(cb)cb.checked=false;
+  var pw=document.getElementById('paidPassWrap');if(pw)pw.style.display='none';
   var cw=document.getElementById('customCatWrap');if(cw)cw.style.display='none';
   var cc=document.getElementById('fCatCustom');if(cc)cc.value='';
   var ch=document.getElementById('customCatHint');if(ch)ch.style.display='none';
@@ -1200,144 +1519,6 @@ function showBackupMsg(txt,color){
 rebuildFilterBar();
 renderGrid();
 
-// ===================================================
-//  OG IMAGE GENERATOR — يولّد صورة المشاركة بـ Canvas
-// ===================================================
-(function generateOGImage(){
-  try{
-    var W=1200, H=630;
-    var cv=document.createElement('canvas');
-    cv.width=W; cv.height=H;
-    var ctx=cv.getContext('2d');
-
-    // --- خلفية متدرجة (تعكس Hero) ---
-    var bgGrad=ctx.createLinearGradient(0,0,W,H);
-    bgGrad.addColorStop(0,'#edfaf5');
-    bgGrad.addColorStop(1,'#f2f8f6');
-    ctx.fillStyle=bgGrad;
-    ctx.fillRect(0,0,W,H);
-
-    // --- شريط علوي بتدرج العلامة التجارية ---
-    var headerGrad=ctx.createLinearGradient(0,0,W,0);
-    headerGrad.addColorStop(0,'#1aab8a');
-    headerGrad.addColorStop(0.5,'#12977c');
-    headerGrad.addColorStop(1,'#0d8060');
-    ctx.fillStyle=headerGrad;
-    ctx.fillRect(0,0,W,110);
-
-    // --- نجمة الشعار (✦) في الشريط ---
-    ctx.save();
-    ctx.fillStyle='rgba(255,255,255,0.22)';
-    ctx.beginPath();
-    ctx.roundRect(W-100,20,70,70,14);
-    ctx.fill();
-    ctx.fillStyle='#ffffff';
-    ctx.font='bold 36px Arial';
-    ctx.textAlign='center';
-    ctx.textBaseline='middle';
-    ctx.fillText('✦',W-65,55);
-    ctx.restore();
-
-    // --- اسم المنصة في الشريط ---
-    ctx.save();
-    ctx.fillStyle='#ffffff';
-    ctx.textAlign='right';
-    ctx.textBaseline='top';
-    ctx.font='bold 38px Arial, sans-serif';
-    ctx.fillText('رنيم فاي',W-140,22);
-    ctx.font='22px Arial, sans-serif';
-    ctx.fillStyle='rgba(255,255,255,0.82)';
-    ctx.fillText('التعلم الممتع',W-140,66);
-    ctx.restore();
-
-    // --- شارة "مكتبة التطبيقات" ---
-    ctx.save();
-    var badgeGrad=ctx.createLinearGradient(W/2-150,160,W/2+150,160);
-    badgeGrad.addColorStop(0,'#1aab8a');
-    badgeGrad.addColorStop(1,'#0d8060');
-    ctx.fillStyle=badgeGrad;
-    ctx.beginPath();
-    ctx.roundRect(W/2-155,148,310,52,26);
-    ctx.fill();
-    ctx.fillStyle='#ffffff';
-    ctx.font='bold 26px Arial, sans-serif';
-    ctx.textAlign='center';
-    ctx.textBaseline='middle';
-    ctx.fillText('مكتبة التطبيقات التعليمية',W/2,174);
-    ctx.restore();
-
-    // --- العنوان الرئيسي ---
-    ctx.save();
-    ctx.textAlign='center';
-    ctx.textBaseline='top';
-    ctx.font='bold 72px Arial, sans-serif';
-    // "تعلّم اليوم بطريقة" باللون الداكن
-    ctx.fillStyle='#1a2230';
-    ctx.fillText('تعلّم اليوم بطريقة ممتعة',W/2,235);
-    // كلمة "ممتعة" بالذهبي — نرسمها فوق بلون مختلف
-    ctx.fillStyle='#e07b2a';
-    // قياس موضع "ممتعة" فقط
-    ctx.font='bold 72px Arial, sans-serif';
-    var fullText='تعلّم اليوم بطريقة ممتعة';
-    var fullW=ctx.measureText(fullText).width;
-    var wordW=ctx.measureText('ممتعة').width;
-    // في RTL نرسم من اليمين — "ممتعة" هي أول كلمة من اليسار
-    ctx.fillText('ممتعة',W/2-fullW/2+wordW/2,235);
-    ctx.restore();
-
-    // --- وصف ---
-    ctx.save();
-    ctx.fillStyle='#4e6070';
-    ctx.font='28px Arial, sans-serif';
-    ctx.textAlign='center';
-    ctx.textBaseline='top';
-    // تقسيم النص لسطرين
-    ctx.fillText('تطبيقات تفاعلية مجانية باللغة العربية للأطفال',W/2,340);
-    ctx.fillText('وفق المنهج الجزائري — رنيم فاي',W/2,384);
-    ctx.restore();
-
-    // --- أيقونات المواد ---
-    var icons=['📝','🔢','🕌','🔬','🏛️','📜','🗺️','🎮'];
-    ctx.font='44px Arial';
-    ctx.textAlign='center';
-    ctx.textBaseline='middle';
-    var totalIcons=icons.length;
-    var spacing=W/(totalIcons+1);
-    icons.forEach(function(icon,idx){
-      // دائرة خلفية
-      ctx.save();
-      ctx.fillStyle='rgba(26,171,138,0.10)';
-      ctx.beginPath();
-      ctx.arc(spacing*(idx+1),490,36,0,Math.PI*2);
-      ctx.fill();
-      ctx.restore();
-      ctx.fillText(icon,spacing*(idx+1),490);
-    });
-
-    // --- شريط سفلي ---
-    var footerGrad=ctx.createLinearGradient(0,590,W,590);
-    footerGrad.addColorStop(0,'#1aab8a');
-    footerGrad.addColorStop(1,'#0d8060');
-    ctx.fillStyle=footerGrad;
-    ctx.fillRect(0,590,W,40);
-    ctx.fillStyle='rgba(255,255,255,0.9)';
-    ctx.font='18px Arial, sans-serif';
-    ctx.textAlign='center';
-    ctx.textBaseline='middle';
-    ctx.fillText('© 2026 Samira Abdessadok "رنيم فاي" — جميع الحقوق محفوظة',W/2,610);
-
-    // --- تطبيق الصورة على meta tags ---
-    var dataURL=cv.toDataURL('image/png');
-    document.querySelector('meta[property="og:image"]').setAttribute('content',dataURL);
-    document.querySelector('meta[name="twitter:image"]').setAttribute('content',dataURL);
-
-  }catch(e){
-    // Canvas غير مدعوم — لا شيء يحدث
-    console.warn('OG image generation skipped:',e);
-  }
-})();
-
 </script>
 </body>
 </html>
-
